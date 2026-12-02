@@ -92,6 +92,11 @@ curl -X POST -H "x-pass: SUA_ADMIN_PASSWORD" https://SEU-SITE.vercel.app/api/rep
 
 ---
 
+## Mantendo o Next.js atualizado
+- O projeto usa `next@15.5.29` e `react@^19.2.1` (versões com as correções de segurança publicadas até novembro de 2026, incluindo a CVE-2025-66478 / React2Shell). A Vercel bloqueia o deploy de versões vulneráveis.
+- Se a Vercel avisar de nova vulnerabilidade, troque o número em `package.json` pela versão corrigida da linha 15.5 (veja https://nextjs.org/blog/security), apague o `package-lock.json` se existir, faça commit e a Vercel refaz o deploy.
+- Se alguma versão vulnerável chegou a ficar no ar, troque todas as variáveis de ambiente (senhas e tokens) depois de atualizar.
+
 ## Como os dados são protegidos
 - Cada clique vira **um arquivo** em `d/r/` do repositório de dados, criptografado com **AES-256-GCM**. A chave é derivada da `VAULT_SECRET` com **scrypt**.
 - Nomes aleatórios, tamanho fixo de 256 bytes por clique. Nada no nome ou no tamanho revela conteúdo.
