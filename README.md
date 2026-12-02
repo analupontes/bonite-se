@@ -76,16 +76,16 @@ https://SEU-SITE.vercel.app/?p=stories-promo
 ```
 Sem `?p=`, o clique é registrado como `direto`.
 
-**Painel (`/admin`):** total e total do mês, gráficos por mês, dia, publicação, horário e aparelho, últimos 100 cliques, **Baixar planilha** (CSV, abre no Excel e no Google Planilhas) e **Enviar por e-mail** (gráficos coloridos + planilha em anexo).
+**Painel (`/admin`):** total e total do mês, gráficos por mês, dia, publicação, horário e aparelho, últimos 100 cliques, **Baixar planilha** (CSV, abre no Excel e no Google Planilhas) e **Resumo da semana** e **Relatório completo** por e-mail (gráficos coloridos no corpo + planilha .xlsx decorada, com gráficos, em anexo).
 
 **Agendamentos automáticos** (`vercel.json`, só rodam no deploy de produção):
 - Todo dia às 06:00 UTC (03:00 em Brasília): junta cliques soltos em chunks de 100.
-- Todo dia 1º às 11:00 UTC (08:00 em Brasília): envia o relatório por e-mail.
+- Todo **domingo às 23:00 UTC (20:00 em Brasília)**: envia por e-mail o **resumo da semana** (últimos 7 dias, comparação com a semana anterior, gráficos e planilha .xlsx decorada em anexo). Para mudar o dia/horário, edite `vercel.json` (formato cron, horário em UTC).
 
 Para rodar na mão:
 ```bash
 curl -H "x-pass: SUA_ADMIN_PASSWORD" https://SEU-SITE.vercel.app/api/compact
-curl -X POST -H "x-pass: SUA_ADMIN_PASSWORD" https://SEU-SITE.vercel.app/api/report
+curl -X POST -H "x-pass: SUA_ADMIN_PASSWORD" "https://SEU-SITE.vercel.app/api/report?semana=1"
 ```
 
 **Rodar local:** copie `.env.example` para `.env.local`, preencha e rode `npm install && npm run dev`.
@@ -110,6 +110,9 @@ curl -X POST -H "x-pass: SUA_ADMIN_PASSWORD" https://SEU-SITE.vercel.app/api/rep
 - O token do GitHub expira conforme a validade escolhida. Renove antes.
 - A logo usa `https://cdn.files.joaoricardo.space/oibonita.enc` diretamente. Se o CDN devolver o arquivo ainda criptografado, a imagem não aparece.
 - Cliques de robôs (pré-visualização do Instagram, etc.) são ignorados.
+
+## Mensagens de erro
+Quando algo falha, as rotas respondem (e o painel mostra num aviso vermelho) a **etapa** que falhou, a **mensagem original** e uma **dica**. Etapas possíveis no relatório: conferir variáveis de ambiente, ler dados no GitHub, gerar gráficos, montar a planilha, enviar e-mail pelo Gmail. O detalhe completo também fica em **Vercel → Logs**.
 
 ## Problemas comuns
 | Sintoma | Causa provável |
